@@ -13,7 +13,7 @@ use crate::{
     Client,
 };
 
-const MAX_QUERY_LEN_TO_USE_GET: usize = 8192;
+// const MAX_QUERY_LEN_TO_USE_GET: usize = 8192;
 
 pub use crate::cursors::{BytesCursor, RowCursor};
 
@@ -154,7 +154,7 @@ impl Query {
             pairs.append_pair("database", database);
         }
 
-        let use_post = !read_only || query.len() > MAX_QUERY_LEN_TO_USE_GET;
+        let use_post = true; // !read_only || query.len() > MAX_QUERY_LEN_TO_USE_GET;
 
         let (method, body, content_length) = if use_post {
             if read_only {
